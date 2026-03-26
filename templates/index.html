@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>台灣氣溫及降雨機率觀測地圖</title>
+  <link
+    rel="stylesheet"
+    href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css"
+    integrity="sha256-p4NxAoJBhIIN+hmNHrzRCf9tD/miZyoHS5obTRR9BMY="
+    crossorigin=""
+  />
+  <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}" />
+</head>
+<body>
+  <main class="layout-shell">
+    <aside class="panel" aria-label="控制面板">
+      <h1>台灣氣溫及降雨機率觀測地圖</h1>
+      <p class="subtitle">即時氣溫熱力圖 + 區間降雨查詢骨架（O-A0002-001）</p>
+
+      <section class="control-group" aria-label="快速查詢">
+        <button id="btnRealtime" type="button">回歸即時資料</button>
+      </section>
+
+      <section class="control-group" aria-label="區間查詢">
+        <label for="timeFrom">開始時間</label>
+        <input id="timeFrom" type="datetime-local" />
+
+        <label for="timeTo">結束時間</label>
+        <input id="timeTo" type="datetime-local" />
+
+        <button id="btnRange" type="button">查詢區間累計</button>
+      </section>
+
+      <section class="legend" aria-label="氣溫顏色圖例">
+        <h2>氣溫色階</h2>
+        <ul>
+          <li><span class="dot c1"></span> 30°C 以下（綠/黃）</li>
+          <li><span class="dot c3"></span> 30-34.9°C（橘）</li>
+          <li><span class="dot c4"></span> 35-39.9°C（紅）</li>
+          <li><span class="dot c5"></span> 40°C 以上（紫）</li>
+        </ul>
+      </section>
+
+      <section class="status" aria-live="polite">
+        <h2>狀態</h2>
+        <p id="statusText">準備載入資料...</p>
+        <p id="summaryText">尚無資料</p>
+      </section>
+    </aside>
+
+      <section class="map-wrap" aria-label="地圖區域">
+        <div id="map" role="img" aria-label="台灣氣溫及降雨機率觀測地圖"></div>
+    </section>
+  </main>
+
+  <script
+    src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"
+    integrity="sha256-20nQCchB9co0qIjJZRGuk2/Z9VM+kNiyxNV1lvTlZBo="
+    crossorigin=""
+  ></script>
+  <script src="https://unpkg.com/leaflet.heat/dist/leaflet-heat.js"></script>
+  <script src="{{ url_for('static', filename='js/script.js') }}"></script>
+</body>
+</html>

@@ -1,0 +1,167 @@
+/* 以 CSS 變數統一管理色彩，方便後續調整教學示範。 */
+/* Use CSS variables for centralized color management and easier teaching/demo updates. */
+:root {
+  --bg-a: #e8f8ef;
+  --bg-b: #eef7ff;
+  --panel: rgba(255, 255, 255, 0.92);
+  --panel-border: #d3e5dc;
+  --text-main: #1a2c2a;
+  --text-sub: #45635e;
+  --accent: #2b7a5e;
+  --accent-hover: #23654d;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html,
+body {
+  height: 100%;
+}
+
+body {
+  margin: 0;
+  font-family: "Noto Sans TC", "Microsoft JhengHei", sans-serif;
+  color: var(--text-main);
+  background:
+    radial-gradient(circle at 15% 20%, rgba(103, 180, 142, 0.22), transparent 36%),
+    radial-gradient(circle at 80% 10%, rgba(98, 163, 214, 0.18), transparent 30%),
+    linear-gradient(165deg, var(--bg-a) 0%, var(--bg-b) 62%, #fdf7ea 100%);
+}
+
+.layout-shell {
+  display: grid;
+  grid-template-columns: 360px 1fr;
+  gap: 14px;
+  height: 100vh;
+  padding: 14px;
+}
+
+.panel {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+  padding: 16px;
+  border: 1px solid var(--panel-border);
+  border-radius: 16px;
+  background: var(--panel);
+  backdrop-filter: blur(6px);
+  overflow-y: auto;
+}
+
+h1 {
+  margin: 0;
+  font-size: 1.4rem;
+}
+
+h2 {
+  margin: 0;
+  font-size: 1rem;
+}
+
+.subtitle {
+  margin: 0;
+  color: var(--text-sub);
+  font-size: 0.94rem;
+}
+
+.control-group {
+  display: grid;
+  gap: 8px;
+  padding: 12px;
+  border-radius: 12px;
+  background: rgba(239, 248, 243, 0.9);
+}
+
+label {
+  font-size: 0.88rem;
+  color: #355650;
+}
+
+input,
+button {
+  width: 100%;
+  border-radius: 10px;
+  border: 1px solid #bfd5ca;
+  padding: 10px 12px;
+  font-size: 0.95rem;
+}
+
+button {
+  border: none;
+  color: #fff;
+  background: var(--accent);
+  cursor: pointer;
+  transition: transform 0.16s ease, background 0.16s ease;
+}
+
+button:hover {
+  background: var(--accent-hover);
+  transform: translateY(-1px);
+}
+
+button:active {
+  transform: translateY(0);
+}
+
+.legend,
+.status {
+  padding: 12px;
+  border-radius: 12px;
+  background: rgba(236, 245, 255, 0.8);
+}
+
+.legend ul {
+  margin: 10px 0 0;
+  padding: 0;
+  list-style: none;
+  display: grid;
+  gap: 6px;
+}
+
+.dot {
+  display: inline-block;
+  width: 12px;
+  height: 12px;
+  border-radius: 99px;
+  margin-right: 8px;
+}
+
+.c1 { background: #34a853; }
+.c2 { background: #fbbc04; }
+.c3 { background: #fb8c00; }
+.c4 { background: #d93025; }
+.c5 { background: #9c27b0; }
+
+#statusText,
+#summaryText {
+  margin: 8px 0 0;
+  color: #2f4d48;
+  line-height: 1.45;
+}
+
+.map-wrap {
+  border: 1px solid var(--panel-border);
+  border-radius: 16px;
+  overflow: hidden;
+  min-height: 400px;
+}
+
+#map {
+  width: 100%;
+  height: 100%;
+}
+
+@media (max-width: 960px) {
+  .layout-shell {
+    grid-template-columns: 1fr;
+    grid-template-rows: auto 1fr;
+    height: auto;
+    min-height: 100vh;
+  }
+
+  .map-wrap {
+    min-height: 62vh;
+  }
+}
